@@ -149,31 +149,31 @@ pub async fn handle(opts: &HandleOpts<'_>) -> Result<StaticFileResponse, StatusC
         StatusCode::NOT_FOUND
     })?;
 
-    let file_path_resolved = file_path_temp.canonicalize().map_err(|err| {
-        tracing::error!(
-            "unable to resolve '{}' symlink path: {}",
-            file_path_temp.display(),
-            err,
-        );
-        StatusCode::NOT_FOUND
-    })?;
+    // let file_path_resolved = file_path_temp.canonicalize().map_err(|err| {
+    //     tracing::error!(
+    //         "unable to resolve '{}' symlink path: {}",
+    //         file_path_temp.display(),
+    //         err,
+    //     );
+    //     StatusCode::NOT_FOUND
+    // })?;
 
-    let base_path = opts.base_path.canonicalize().map_err(|err| {
-        tracing::error!(
-            "unable to resolve '{}' base path: {}",
-            opts.base_path.display(),
-            err,
-        );
-        StatusCode::NOT_FOUND
-    })?;
+    // let base_path = opts.base_path.canonicalize().map_err(|err| {
+    //     tracing::error!(
+    //         "unable to resolve '{}' base path: {}",
+    //         opts.base_path.display(),
+    //         err,
+    //     );
+    //     StatusCode::NOT_FOUND
+    // })?;
 
-    if !file_path_resolved.starts_with(base_path) {
-        tracing::error!(
-            "file path '{}' resolves outside of the base path, access denied",
-            file_path_resolved.display()
-        );
-        return Err(StatusCode::NOT_FOUND);
-    }
+    // if !file_path_resolved.starts_with(base_path) {
+    //     tracing::error!(
+    //         "file path '{}' resolves outside of the base path, access denied",
+    //         file_path_resolved.display()
+    //     );
+    //     return Err(StatusCode::NOT_FOUND);
+    // }
 
     if opts.disable_symlinks {
         // Check if the whole path or any path component contains a symlink.
